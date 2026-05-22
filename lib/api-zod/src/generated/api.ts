@@ -337,3 +337,44 @@ export const GetMorningMessageResponse = zod.object({
 })
 
 
+/**
+ * @summary Conversational AI breakdown - get a response and optionally steps
+ */
+export const ChatBreakdownBody = zod.object({
+  "userId": zod.string(),
+  "taskId": zod.string(),
+  "taskTitle": zod.string(),
+  "userMessage": zod.string(),
+  "history": zod.array(zod.object({
+  "role": zod.string(),
+  "content": zod.string()
+})).optional()
+})
+
+export const ChatBreakdownResponse = zod.object({
+  "aiMessage": zod.string(),
+  "steps": zod.array(zod.object({
+  "id": zod.string(),
+  "label": zod.string(),
+  "estimatedMinutes": zod.number()
+})).optional(),
+  "isComplete": zod.boolean(),
+  "followUpQuestion": zod.string().nullish()
+})
+
+
+/**
+ * @summary Get a personalized AI nudge based on user behavior and personality
+ */
+export const GetNudgeParams = zod.object({
+  "userId": zod.coerce.string()
+})
+
+export const GetNudgeResponse = zod.object({
+  "message": zod.string(),
+  "type": zod.string(),
+  "priority": zod.number(),
+  "dismissable": zod.boolean()
+})
+
+

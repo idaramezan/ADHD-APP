@@ -208,3 +208,37 @@ export interface CoachMessage {
   focusTask?: string | null;
 }
 
+export interface BreakdownChatMessage {
+  role: string;
+  content: string;
+}
+
+export interface BreakdownChatInput {
+  userId: string;
+  taskId: string;
+  taskTitle: string;
+  userMessage: string;
+  history?: BreakdownChatMessage[];
+}
+
+export interface BreakdownChatStep {
+  id: string;
+  label: string;
+  estimatedMinutes: number;
+}
+
+export interface BreakdownChatResult {
+  aiMessage: string;
+  steps?: BreakdownChatStep[];
+  isComplete: boolean;
+  /** @nullable */
+  followUpQuestion?: string | null;
+}
+
+export interface NudgeMessage {
+  message: string;
+  type: string;
+  priority: number;
+  dismissable: boolean;
+}
+

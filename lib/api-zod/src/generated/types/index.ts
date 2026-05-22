@@ -7,6 +7,10 @@
  */
 
 export * from './authResult';
+export * from './breakdownChatInput';
+export * from './breakdownChatMessage';
+export * from './breakdownChatResult';
+export * from './breakdownChatStep';
 export * from './checkinInput';
 export * from './checkinResult';
 export * from './coachMessage';
@@ -18,6 +22,7 @@ export * from './habitLog';
 export * from './habitLogInput';
 export * from './healthStatus';
 export * from './mockLoginInput';
+export * from './nudgeMessage';
 export * from './psychologyProfile';
 export * from './psychologyProfileInput';
 export * from './quitItem';

@@ -1,0 +1,2 @@
+- [FocusFlow architecture](focusflow-arch.md) — key patterns: local state for instant UI feedback, Orval codegen from OpenAPI, smart mock AI with keyword matching.
+- [Chat scroll pattern](chat-scroll.md) — use plain div+ref+overflow-y-auto, NOT absolute bottom-0 for input panels; this was the root cause of scroll bugs in OnboardingChat and GoalSetupChat.

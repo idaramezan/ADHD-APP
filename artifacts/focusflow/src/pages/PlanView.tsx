@@ -45,7 +45,7 @@ export default function PlanView() {
                       <span className="font-semibold text-foreground">{goal.title}</span>
                       <span className="text-xs text-primary font-medium">{goal.progress}%</span>
                     </div>
-                    <Progress value={goal.progress} className="h-1.5 bg-secondary" indicatorClassName="bg-primary" />
+                    <Progress value={goal.progress} className="h-1.5 bg-secondary [&>div]:bg-primary" />
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pt-2 pb-4 space-y-4">

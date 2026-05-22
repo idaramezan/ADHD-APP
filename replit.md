@@ -1,6 +1,6 @@
-# [Project name]
+# FocusFlow
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A mobile-first ADHD-friendly AI planner that helps users break down tasks, track habits, and build momentum with personalized coaching.
 
 ## Run & Operate
 

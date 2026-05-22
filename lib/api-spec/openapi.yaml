@@ -300,6 +300,44 @@ paths:
               schema:
                 $ref: "#/components/schemas/CoachMessage"
 
+  /coach/breakdown-chat:
+    post:
+      operationId: chatBreakdown
+      tags: [coach]
+      summary: Conversational AI breakdown - get a response and optionally steps
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BreakdownChatInput"
+      responses:
+        "200":
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BreakdownChatResult"
+
+  /coach/nudge/{userId}:
+    get:
+      operationId: getNudge
+      tags: [coach]
+      summary: Get a personalized AI nudge based on user behavior and personality
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Nudge message
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NudgeMessage"
+
 components:
   schemas:
     HealthStatus:
@@ -651,3 +689,68 @@ components:
         focusTask:
           type: ["string", "null"]
       required: [message, energyTip]
+
+    BreakdownChatMessage:
+      type: object
+      properties:
+        role:
+          type: string
+        content:
+          type: string
+      required: [role, content]
+
+    BreakdownChatInput:
+      type: object
+      properties:
+        userId:
+          type: string
+        taskId:
+          type: string
+        taskTitle:
+          type: string
+        userMessage:
+          type: string
+        history:
+          type: array
+          items:
+            $ref: "#/components/schemas/BreakdownChatMessage"
+      required: [userId, taskId, taskTitle, userMessage]
+
+    BreakdownChatStep:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        estimatedMinutes:
+          type: integer
+      required: [id, label, estimatedMinutes]
+
+    BreakdownChatResult:
+      type: object
+      properties:
+        aiMessage:
+          type: string
+        steps:
+          type: array
+          items:
+            $ref: "#/components/schemas/BreakdownChatStep"
+        isComplete:
+          type: boolean
+        followUpQuestion:
+          type: ["string", "null"]
+      required: [aiMessage, isComplete]
+
+    NudgeMessage:
+      type: object
+      properties:
+        message:
+          type: string
+        type:
+          type: string
+        priority:
+          type: integer
+        dismissable:
+          type: boolean
+      required: [message, type, priority, dismissable]

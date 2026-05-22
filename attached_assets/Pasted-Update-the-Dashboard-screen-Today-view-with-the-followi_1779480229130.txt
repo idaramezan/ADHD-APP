@@ -1,0 +1,92 @@
+Update the Dashboard screen (Today view) with the following specific UI/UX changes. 
+Do not rebuild from scratch — apply targeted changes to the existing components.
+
+---
+
+1. COACH CARD
+- Remove the small secondary tip bubble inside the coach card
+- Make the coach message text the main element (larger, full width)
+- Add a CTA button below the message: label = "Start [task name] ↗"
+  - This button should be filled (background: accent purple #7C6FFF, white text)
+  - Next to it, add a ghost text link: "or remind me later" (muted color, no border)
+- Add a left border accent to the coach card: 3px solid #7C6FFF
+
+---
+
+2. TASK COUNT LABEL
+- Remove the "0/3" badge next to "Today's Focus"
+- Replace with: when 0 tasks done → show nothing | when ≥1 task done → show "X done ✓" in teal (#4ECDC4)
+
+---
+
+3. TASK CARDS — add two metadata pills above each task title
+- Pill 1: estimated time (e.g. "~25 min", "~5 min") — dark bg (#22222F), muted text, monospace font
+- Pill 2: effort label — "⚡ High effort" in coral (#FF6B6B) | "· Quick win" in yellow (#FFE66D) | "· Medium" in muted
+- AI should determine time + effort from task content when generating the plan; store as fields: estimated_minutes, effort_level (high/medium/low)
+
+---
+
+4. TASK CARDS — left border priority indicator
+- Add a 3px left border to each task card:
+  - High priority → #FF6B6B (coral)
+  - Medium priority → #FFE66D (yellow)
+  - Low priority → #4ECDC4 (teal)
+- Remove border-radius on the left side only (border-radius: 0 14px 14px 0 OR use border-left only with no left radius)
+
+---
+
+5. TASK CARDS — button layout
+- Keep: Done button (teal), Break Down button (purple outlined)
+- Rename "✕" dismiss button to "not today" — ghost text, no border, muted color
+- Done button should flex: 1 (takes most space), other two are compact
+
+---
+
+6. COMPLETED TASKS
+- When a task is marked Done:
+  - Keep the card visible but reduce opacity to 0.5
+  - Strike through the title text
+  - Replace the button row with a single line: "✓ Completed" in teal, font-size 11px
+  - Do NOT remove the card from the list until page reload
+
+---
+
+7. HABITS SECTION
+- Replace the current habit card grid layout with a vertical list of rows
+- Each habit row:
+  - Left: circular tap button (32x32px, border: 2px solid #33334A, border-radius: 50%)
+  - When tapped: fill circle with #4ECDC4, show white checkmark inside, play a subtle scale animation (scale 1 → 1.2 → 1)
+  - Right: habit name (12px) + streak below it (10px, muted)
+  - If streak > 0: show "🔥 X day streak" in #FFE66D
+  - If streak = 0: show "Tap to mark done" in muted gray
+- Remove the two-column grid (habits + avoiding side by side)
+
+---
+
+8. AVOIDING / QUIT SECTION
+- Move "Avoiding" out of the side column and into its own full-width section below Habits
+- Section title: "Avoiding today" (same style as "Habits" heading)
+- Each quit item as a full-width row:
+  - Left: item name
+  - Right: two buttons — "Resisted" (teal outlined) and "Slipped" (ghost/muted)
+  - Default state: neither selected. On tap: selected button fills, other dims
+
+---
+
+9. WEEKLY PROGRESS
+- Replace the "Weekly Progress — 0/3 Tasks" text row with a progress bar component:
+  - Label row: "This week" on left, "X of Y tasks" in purple (#7C6FFF) on right
+  - Below: a full-width bar (height 6px, background #22222F, border-radius 3px)
+  - Fill: #7C6FFF, width = (completed/total * 100)%
+  - Wrap in a card (background #1A1A24, border-radius 11px, padding 12px 13px)
+
+---
+
+10. GENERAL STYLING RULES (apply throughout)
+- Dark theme only. Background: #0F0F14. Card background: #1A1A24. Elevated: #22222F
+- All section headings: 13px, font-weight 600, color #F5F5F7
+- No red color for any failure or missed state — use muted gray (#555570) only
+- Minimum tap target size: 44px height for all interactive elements
+- Spacing between sections: 16px
+- Card border-radius: 14px
+- All transitions: 0.15s ease

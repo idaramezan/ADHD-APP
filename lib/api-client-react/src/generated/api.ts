@@ -21,6 +21,8 @@ import type {
 
 import type {
   AuthResult,
+  BreakdownChatInput,
+  BreakdownChatResult,
   CheckinInput,
   CheckinResult,
   CoachMessage,
@@ -31,6 +33,7 @@ import type {
   HabitLogInput,
   HealthStatus,
   MockLoginInput,
+  NudgeMessage,
   PsychologyProfile,
   PsychologyProfileInput,
   QuitLog,
@@ -1064,6 +1067,154 @@ export function useGetMorningMessage<TData = Awaited<ReturnType<typeof getMornin
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getGetMorningMessageQueryOptions(userId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getChatBreakdownUrl = () => {
+
+
+
+
+  return `/api/coach/breakdown-chat`
+}
+
+/**
+ * @summary Conversational AI breakdown - get a response and optionally steps
+ */
+export const chatBreakdown = async (breakdownChatInput: BreakdownChatInput, options?: RequestInit): Promise<BreakdownChatResult> => {
+
+  return customFetch<BreakdownChatResult>(getChatBreakdownUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      breakdownChatInput,)
+  }
+);}
+
+
+
+
+export const getChatBreakdownMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatBreakdown>>, TError,{data: BodyType<BreakdownChatInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof chatBreakdown>>, TError,{data: BodyType<BreakdownChatInput>}, TContext> => {
+
+const mutationKey = ['chatBreakdown'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatBreakdown>>, {data: BodyType<BreakdownChatInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  chatBreakdown(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ChatBreakdownMutationResult = NonNullable<Awaited<ReturnType<typeof chatBreakdown>>>
+    export type ChatBreakdownMutationBody = BodyType<BreakdownChatInput>
+    export type ChatBreakdownMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Conversational AI breakdown - get a response and optionally steps
+ */
+export const useChatBreakdown = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatBreakdown>>, TError,{data: BodyType<BreakdownChatInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof chatBreakdown>>,
+        TError,
+        {data: BodyType<BreakdownChatInput>},
+        TContext
+      > => {
+      return useMutation(getChatBreakdownMutationOptions(options));
+    }
+
+export const getGetNudgeUrl = (userId: string,) => {
+
+
+
+
+  return `/api/coach/nudge/${userId}`
+}
+
+/**
+ * @summary Get a personalized AI nudge based on user behavior and personality
+ */
+export const getNudge = async (userId: string, options?: RequestInit): Promise<NudgeMessage> => {
+
+  return customFetch<NudgeMessage>(getGetNudgeUrl(userId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetNudgeQueryKey = (userId: string,) => {
+    return [
+    `/api/coach/nudge/${userId}`
+    ] as const;
+    }
+
+
+export const getGetNudgeQueryOptions = <TData = Awaited<ReturnType<typeof getNudge>>, TError = ErrorType<unknown>>(userId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getNudge>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetNudgeQueryKey(userId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getNudge>>> = ({ signal }) => getNudge(userId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(userId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getNudge>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetNudgeQueryResult = NonNullable<Awaited<ReturnType<typeof getNudge>>>
+export type GetNudgeQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get a personalized AI nudge based on user behavior and personality
+ */
+
+export function useGetNudge<TData = Awaited<ReturnType<typeof getNudge>>, TError = ErrorType<unknown>>(
+ userId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getNudge>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetNudgeQueryOptions(userId,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 
