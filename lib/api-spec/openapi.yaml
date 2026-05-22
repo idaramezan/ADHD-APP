@@ -1,22 +1,36 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: FocusFlow API - ADHD-friendly planner
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: onboarding
+    description: Onboarding flow
+  - name: planner
+    description: Daily planner
+  - name: goals
+    description: Goals management
+  - name: habits
+    description: Habits management
+  - name: quitItems
+    description: Quit tracker
+  - name: checkin
+    description: End-of-day check-in
+  - name: coach
+    description: AI coach
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +38,268 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/mock-login:
+    post:
+      operationId: mockLogin
+      tags: [auth]
+      summary: Mock login for testing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MockLoginInput"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResult"
+
+  /onboarding/save-profile:
+    post:
+      operationId: saveProfile
+      tags: [onboarding]
+      summary: Save psychology profile from onboarding
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PsychologyProfileInput"
+      responses:
+        "200":
+          description: Profile saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PsychologyProfile"
+
+  /onboarding/generate-plan:
+    post:
+      operationId: generatePlan
+      tags: [onboarding]
+      summary: Generate a plan from goals chat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GeneratePlanInput"
+      responses:
+        "200":
+          description: Plan generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeneratedPlan"
+
+  /planner/today/{userId}:
+    get:
+      operationId: getTodayPlan
+      tags: [planner]
+      summary: Get today's tasks, habits, and quit items for a user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Today's plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TodayPlan"
+
+  /planner/weekly-summary/{userId}:
+    get:
+      operationId: getWeeklySummary
+      tags: [planner]
+      summary: Get weekly progress summary
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Weekly summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeeklySummary"
+
+  /planner/task/{taskId}/complete:
+    post:
+      operationId: completeTask
+      tags: [planner]
+      summary: Mark a task as complete
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Task completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+
+  /planner/task/{taskId}/skip:
+    post:
+      operationId: skipTask
+      tags: [planner]
+      summary: Skip a task for today
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Task skipped
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+
+  /planner/task/{taskId}/breakdown:
+    post:
+      operationId: breakdownTask
+      tags: [planner]
+      summary: Get AI micro-steps breakdown for a task
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Task breakdown
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TaskBreakdown"
+
+  /planner/habit/{habitId}/log:
+    post:
+      operationId: logHabit
+      tags: [planner]
+      summary: Log habit completion
+      parameters:
+        - name: habitId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HabitLogInput"
+      responses:
+        "200":
+          description: Habit logged
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HabitLog"
+
+  /planner/quit/{quitItemId}/log:
+    post:
+      operationId: logQuitItem
+      tags: [planner]
+      summary: Log quit item status for today
+      parameters:
+        - name: quitItemId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuitLogInput"
+      responses:
+        "200":
+          description: Quit item logged
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuitLog"
+
+  /goals/{userId}:
+    get:
+      operationId: getGoals
+      tags: [goals]
+      summary: Get all goals with tasks for a user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Goals list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Goal"
+
+  /checkin/submit:
+    post:
+      operationId: submitCheckin
+      tags: [checkin]
+      summary: Submit end-of-day check-in
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckinInput"
+      responses:
+        "200":
+          description: Check-in submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckinResult"
+
+  /coach/morning-message/{userId}:
+    get:
+      operationId: getMorningMessage
+      tags: [coach]
+      summary: Get personalized morning message from AI coach
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Morning message
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CoachMessage"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +307,347 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    MockLoginInput:
+      type: object
+      properties:
+        email:
+          type: string
+        name:
+          type: ["string", "null"]
+      required: [email]
+
+    AuthResult:
+      type: object
+      properties:
+        userId:
+          type: string
+        email:
+          type: string
+        name:
+          type: string
+        isNew:
+          type: boolean
+        hasCompletedOnboarding:
+          type: boolean
+      required: [userId, email, name, isNew, hasCompletedOnboarding]
+
+    PsychologyProfileInput:
+      type: object
+      properties:
+        userId:
+          type: string
+        energyPeak:
+          type: string
+        motivationStyle:
+          type: string
+        blockagePattern:
+          type: string
+        deadlineRelationship:
+          type: string
+        routineStance:
+          type: string
+        progressPreference:
+          type: string
+        rewardStyle:
+          type: string
+        selfTalkPattern:
+          type: string
+        desiredFeeling:
+          type: string
+      required: [userId, energyPeak, motivationStyle, blockagePattern, deadlineRelationship, routineStance, progressPreference, rewardStyle, selfTalkPattern, desiredFeeling]
+
+    PsychologyProfile:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        energyPeak:
+          type: string
+        motivationStyle:
+          type: string
+        blockagePattern:
+          type: string
+        deadlineRelationship:
+          type: string
+        routineStance:
+          type: string
+        progressPreference:
+          type: string
+        rewardStyle:
+          type: string
+        selfTalkPattern:
+          type: string
+        desiredFeeling:
+          type: string
+        createdAt:
+          type: string
+      required: [id, userId, energyPeak, motivationStyle, blockagePattern, deadlineRelationship, routineStance, progressPreference, rewardStyle, selfTalkPattern, desiredFeeling, createdAt]
+
+    GeneratePlanInput:
+      type: object
+      properties:
+        userId:
+          type: string
+        goalsText:
+          type: string
+      required: [userId, goalsText]
+
+    GeneratedPlan:
+      type: object
+      properties:
+        goals:
+          type: array
+          items:
+            $ref: "#/components/schemas/Goal"
+        habits:
+          type: array
+          items:
+            $ref: "#/components/schemas/Habit"
+        quitItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/QuitItem"
+      required: [goals, habits, quitItems]
+
+    Task:
+      type: object
+      properties:
+        id:
+          type: string
+        goalId:
+          type: ["string", "null"]
+        userId:
+          type: string
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [pending, completed, skipped]
+        priority:
+          type: integer
+        dueDate:
+          type: ["string", "null"]
+        completedAt:
+          type: ["string", "null"]
+      required: [id, userId, title, status, priority]
+
+    Goal:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        title:
+          type: string
+        why:
+          type: ["string", "null"]
+        deadline:
+          type: ["string", "null"]
+        progress:
+          type: integer
+        tasks:
+          type: array
+          items:
+            $ref: "#/components/schemas/Task"
+      required: [id, userId, title, progress, tasks]
+
+    Habit:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        title:
+          type: string
+        frequency:
+          type: string
+        streak:
+          type: integer
+        completedToday:
+          type: boolean
+      required: [id, userId, title, frequency, streak, completedToday]
+
+    HabitLogInput:
+      type: object
+      properties:
+        completed:
+          type: boolean
+        note:
+          type: ["string", "null"]
+      required: [completed]
+
+    HabitLog:
+      type: object
+      properties:
+        id:
+          type: string
+        habitId:
+          type: string
+        completed:
+          type: boolean
+        loggedAt:
+          type: string
+        streak:
+          type: integer
+      required: [id, habitId, completed, loggedAt, streak]
+
+    QuitItem:
+      type: object
+      properties:
+        id:
+          type: string
+        userId:
+          type: string
+        title:
+          type: string
+        reason:
+          type: ["string", "null"]
+        streak:
+          type: integer
+        successToday:
+          type: ["boolean", "null"]
+      required: [id, userId, title, streak]
+
+    QuitLogInput:
+      type: object
+      properties:
+        success:
+          type: boolean
+        note:
+          type: ["string", "null"]
+      required: [success]
+
+    QuitLog:
+      type: object
+      properties:
+        id:
+          type: string
+        quitItemId:
+          type: string
+        success:
+          type: boolean
+        loggedAt:
+          type: string
+        streak:
+          type: integer
+      required: [id, quitItemId, success, loggedAt, streak]
+
+    TodayPlan:
+      type: object
+      properties:
+        userId:
+          type: string
+        date:
+          type: string
+        tasks:
+          type: array
+          items:
+            $ref: "#/components/schemas/Task"
+        habits:
+          type: array
+          items:
+            $ref: "#/components/schemas/Habit"
+        quitItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/QuitItem"
+        tasksCompleted:
+          type: integer
+        tasksTotal:
+          type: integer
+      required: [userId, date, tasks, habits, quitItems, tasksCompleted, tasksTotal]
+
+    WeeklySummary:
+      type: object
+      properties:
+        userId:
+          type: string
+        weekStart:
+          type: string
+        tasksCompleted:
+          type: integer
+        tasksTotal:
+          type: integer
+        habitsHitRate:
+          type: number
+        quitSuccessRate:
+          type: number
+        streakDays:
+          type: integer
+        moodAverage:
+          type: ["number", "null"]
+        topWin:
+          type: ["string", "null"]
+      required: [userId, weekStart, tasksCompleted, tasksTotal, habitsHitRate, quitSuccessRate, streakDays]
+
+    TaskBreakdown:
+      type: object
+      properties:
+        taskId:
+          type: string
+        taskTitle:
+          type: string
+        steps:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              label:
+                type: string
+              estimatedMinutes:
+                type: integer
+            required: [id, label, estimatedMinutes]
+        totalEstimatedMinutes:
+          type: integer
+      required: [taskId, taskTitle, steps, totalEstimatedMinutes]
+
+    CheckinInput:
+      type: object
+      properties:
+        userId:
+          type: string
+        dayRating:
+          type: integer
+        moodScore:
+          type: integer
+        completedTaskIds:
+          type: array
+          items:
+            type: string
+        blockers:
+          type: ["string", "null"]
+        wins:
+          type: ["string", "null"]
+      required: [userId, dayRating, moodScore, completedTaskIds]
+
+    CheckinResult:
+      type: object
+      properties:
+        message:
+          type: string
+        tomorrowStrategy:
+          type: string
+        streakDays:
+          type: integer
+      required: [message, tomorrowStrategy, streakDays]
+
+    CoachMessage:
+      type: object
+      properties:
+        message:
+          type: string
+        energyTip:
+          type: string
+        focusTask:
+          type: ["string", "null"]
+      required: [message, energyTip]

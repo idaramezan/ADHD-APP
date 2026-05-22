@@ -1,0 +1,137 @@
+Build a mobile-first web app called FocusFlow based on this product spec: an ADHD-friendly AI planner with conversational onboarding, daily dashboard, goals, tasks, habits, quit tracker, end-of-day check-in, and AI coach.
+
+Use:
+- React + Vite frontend
+- Node.js + Express backend
+- Supabase for auth/database
+- Tailwind CSS
+- Zustand for state
+- Mobile-first responsive UI
+- Dark theme only
+- Anthropic Claude API integration prepared with env vars, but include safe mock responses if API key is missing
+
+Important: prioritize beautiful UI/UX first. The app should feel polished, calm, dopamine-friendly, and not overwhelming.
+
+Design style:
+- Dark background: #0F0F14
+- Cards: #1A1A24 / #22222F
+- Primary accent: soft purple #7C6FFF
+- Success: teal #4ECDC4
+- Warning: yellow #FFE66D
+- Energy/coral: #FF6B6B
+- Rounded cards, soft glow, smooth micro-animations
+- Big touch targets, max 3 tasks on dashboard
+- No red failure states
+- Friendly, warm, slightly witty tone
+
+Core screens:
+1. Auth screen
+   - Email/password login and signup
+   - For MVP, include mock login option so I can test the app without email confirmation
+   - Beautiful simple UI
+
+2. Onboarding chat
+   - Full-screen chat interface
+   - AI asks one question at a time
+   - User can answer with chips or text
+   - Progress bar at top
+   - Collect psychology profile:
+     energyPeak, motivationStyle, blockagePattern, deadlineRelationship, routineStance, progressPreference, rewardStyle, selfTalkPattern, desiredFeeling
+
+3. Goal setup chat
+   - AI asks about 3-month goals
+   - Extract goals, tasks, habits, and quit items
+   - Generate mock plan if AI key is missing
+
+4. Dashboard
+   - Top AI Coach Card with personalized morning message
+   - Today’s Focus section showing max 3 tasks
+   - Task cards with:
+     Complete
+     Break it down
+     Not today
+   - Habit rings with streaks
+   - Quit tracker with yes/no buttons
+   - Weekly progress snapshot
+   - Bottom mobile nav: Today / Plan / Check-in / Settings
+
+5. Plan view
+   - Goals as accordions
+   - Each goal has why, deadline, progress, and tasks
+   - Habits section
+   - Quit list section
+
+6. Task breakdown modal
+   - Slide-up modal
+   - AI/mocked micro-steps
+   - Checklist UI
+   - Optional start timer button
+
+7. End-of-day check-in
+   - 3–5 step flow
+   - Ask how the day went, completed tasks, blockers, mood 1–10
+   - Save behavior log
+   - Show warm AI response and tomorrow strategy
+
+8. Settings
+   - User profile
+   - Notification preferences UI
+   - Mock AI status
+   - Logout
+
+Backend API routes:
+- POST /api/auth/mock-login
+- POST /api/onboarding/save-profile
+- POST /api/onboarding/generate-plan
+- GET /api/planner/today/:userId
+- POST /api/planner/task/:taskId/complete
+- POST /api/planner/task/:taskId/skip
+- POST /api/planner/task/:taskId/breakdown
+- POST /api/planner/habit/:habitId/log
+- POST /api/checkin/submit
+- GET /api/coach/morning-message/:userId
+
+Database:
+Create Supabase schema for:
+users
+psychology_profiles
+goals
+tasks
+habits
+habit_logs
+quit_items
+quit_logs
+behavior_logs
+notifications
+push_subscriptions
+
+For MVP, if Supabase env vars are missing, use local in-memory/mock data so the app still runs and I can test the UI.
+
+UX rules:
+- One focus per screen
+- Max 3 daily tasks
+- Big buttons, minimum 48px height
+- Smooth animations using Framer Motion
+- Completion animation with glow/confetti/particle feel
+- No shame language
+- AI messages max 3 sentences
+- Labels short and clear
+- Empty states should be friendly
+
+Use this structure:
+client/src/pages
+client/src/components
+client/src/store
+client/src/utils
+server/routes
+server/services
+server/db
+
+Also create:
+- .env.example
+- README.md with setup instructions
+- Supabase schema.sql
+- Mock seed data
+- Clean package.json scripts for Replit
+
+Make the first version fully runnable in Replit even without real API keys. Focus on a premium mobile UI, smooth onboarding, and a functional demo flow from signup → onboarding → generated plan → dashboard → check-in.
